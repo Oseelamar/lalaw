@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client reviews — five versions · The L.A. Law Firm</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/abc-arizona-flare.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="reviews.css">
+</head>
+<body class="opts">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></symbol></svg>
+
+<nav class="switch" aria-label="Options">
+  <span class="switch__t">Client reviews · 5 versions</span>
+  <a href="#o1">01 RTM cards</a>
+  <a href="#o2">02 Rating + quote</a>
+  <a href="#o3">03 Card deck</a>
+  <a href="#o4">04 Read along</a>
+  <a href="#o5">05 In their words</a>
+</nav>
+
+<!-- 01 · RTM -->
+<div class="tag" id="o1"><span>01</span>RTM cards<p>RTM's review section: heading with a Google rating badge, then real Google review cards in a row you swipe or step through.</p></div>
+<section class="rv rv1">
+  <div class="wrap">
+    <div class="rv1__head">
+      <div><p class="label"><span class="rule"></span>Client reviews</p><h2 class="h2">In our clients' words.</h2></div>
+      <div class="gsum">
+        <span class="gsum__g"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg></span>
+        <div><p class="gsum__score"><b>5.0</b><span class="stars">★★★★★</span></p><p class="gsum__src">133 reviews on Google</p></div>
+        <div class="arrows"><button class="sq" data-prev1 aria-label="Previous">←</button><button class="sq" data-next1 aria-label="Next">→</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="gcards" data-gcards></div>
+</section>
+
+<!-- 02 · RATING + QUOTE -->
+<div class="tag" id="o2"><span>02</span>Rating + quote<p>Your reference, taken further: the stars fill gold one by one, the quote rises in line by line, and the five names sit underneath as tabs you can jump between.</p></div>
+<section class="rv rv2" data-rv2>
+  <div class="wrap rv2__in">
+    <div class="rv2__score">
+      <p class="label"><span class="rule"></span>Client reviews</p>
+      <p class="rv2__big">5.0</p>
+      <p class="rv2__stars" aria-label="Five stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></p>
+      <p class="rv2__src"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg>133 reviews on Google</p>
+    </div>
+    <div class="rv2__main">
+      <blockquote class="rv2__q" data-q2></blockquote>
+      <div class="rv2__tabs" data-tabs2></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · CARD DECK -->
+<div class="tag" id="o3"><span>03</span>Card deck<p>The reviews sit as a stack of real cards. Drag or flick the top one away (or use the arrows) and the next rises into place.</p></div>
+<section class="rv rv3">
+  <div class="wrap rv3__in">
+    <div class="rv3__copy">
+      <p class="label"><span class="rule"></span>Client reviews</p>
+      <h2 class="h2">133 reviews. Five stars.</h2>
+      <p class="rv3__lede">Real reviews from people we've helped after a crash. Flick through a few.</p>
+      <div class="rv3__ctrl"><span class="rv3__count"><b data-n3>01</b> / 05</span><button class="sq" data-prev3 aria-label="Previous">←</button><button class="sq" data-next3 aria-label="Next">→</button></div>
+    </div>
+    <div class="deck" data-deck></div>
+  </div>
+</section>
+
+<!-- 04 · READ ALONG -->
+<div class="tag" id="o4"><span>04</span>Read along<p>The section holds still while you scroll, and each review fills in word by word as if it were being read to you. The name lands when the sentence ends.</p></div>
+<section class="rv4" data-rv4>
+  <div class="rv4__pin">
+    <div class="wrap">
+      <div class="rv4__top"><p class="label"><span class="rule"></span>Client reviews</p><p class="rv4__src"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg><b>5.0</b><span class="stars">★★★★★</span>133 reviews</p></div>
+      <div class="rv4__stage" data-stage4></div>
+      <div class="rv4__ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · IN THEIR WORDS -->
+<div class="tag" id="o5"><span>05</span>In their words<p>A closed grid of the strongest phrase from each review, set large. Open any tile to read the whole review.</p></div>
+<section class="rv rv5">
+  <div class="wrap">
+    <div class="rv5__head"><div><p class="label"><span class="rule"></span>Client reviews</p><h2 class="h2">In their words.</h2></div><p class="rv5__lede">Tap a phrase to read the full Google review.</p></div>
+    <div class="phr" data-phr></div>
+  </div>
+</section>
+
+<script src="reviews.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works — RTM style, five iterations · The L.A. Law Firm</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/abc-arizona-flare.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="steps.css">
+</head>
+<body class="opts">
+
+<nav class="switch" aria-label="Options">
+  <span class="switch__t">How it works · RTM style</span>
+  <a href="#o1">01 RTM</a>
+  <a href="#o2">02 With photo</a>
+  <a href="#o3">03 Across</a>
+  <a href="#o4">04 Centre line</a>
+  <a href="#o5">05 Counter</a>
+</nav>
+
+<!-- 01 · RTM, as built for RTM Law -->
+<div class="tag" id="o1"><span>01</span>RTM<p>The RTM process section, moved over as it was: heading held on the left, steps on the right, square markers joined by one line that fills gold as you scroll.</p></div>
+<section class="ps ps--1">
+  <div class="wrap ps__grid">
+    <div class="ps__head">
+      <p class="label"><span class="rule"></span>How it works</p>
+      <h2 class="h2">From the first call, it's handled.</h2>
+      <p class="ps__lede">Most people call us with a wrecked car, a stack of bills and an adjuster who won't stop phoning. Here's what we take off your plate.</p>
+    </div>
+    <ol class="vsteps" data-steps></ol>
+  </div>
+</section>
+
+<!-- 02 · RTM + photo -->
+<div class="tag" id="o2"><span>02</span>With photo<p>The same line and markers, plus a photo under the heading that changes to match the step the line has reached.</p></div>
+<section class="ps ps--2">
+  <div class="wrap ps__grid">
+    <div class="ps__head">
+      <p class="label"><span class="rule"></span>How it works</p>
+      <h2 class="h2">From the first call, it's handled.</h2>
+      <figure class="ps__photo" data-photos>
+        <img class="is-on" src="img/luis-phone.jpg" alt="">
+        <img src="img/car.jpg" alt="" loading="lazy">
+        <img src="img/pedestrian.jpg" alt="" loading="lazy">
+        <img src="img/luis-report.jpg" alt="" loading="lazy">
+        <img src="img/luis-desk.jpg" alt="" loading="lazy">
+        <figcaption data-photo-n>01</figcaption>
+      </figure>
+    </div>
+    <ol class="vsteps" data-steps data-photo-steps></ol>
+  </div>
+</section>
+
+<!-- 03 · Across -->
+<div class="tag" id="o3"><span>03</span>Across<p>The section holds still while you scroll. The line runs left to right through five markers; each step's text opens below as the line reaches it.</p></div>
+<section class="ps3" data-across>
+  <div class="ps3__pin">
+    <div class="wrap">
+      <div class="ps3__head">
+        <div>
+          <p class="label"><span class="rule"></span>How it works</p>
+          <h2 class="h2">From the first call, it's handled.</h2>
+        </div>
+        <p class="ps__lede">Most people call us with a wrecked car, a stack of bills and an adjuster who won't stop phoning.</p>
+      </div>
+      <ol class="hsteps" data-hsteps></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · Centre line -->
+<div class="tag" id="o4"><span>04</span>Centre line<p>One line straight down the middle. Steps alternate either side of it, each marker sitting on the line and lighting up as the gold reaches it.</p></div>
+<section class="ps ps--4">
+  <div class="wrap">
+    <div class="ps4__head">
+      <p class="label"><span class="rule"></span>How it works</p>
+      <h2 class="h2">From the first call, it's handled.</h2>
+    </div>
+    <ol class="csteps" data-csteps></ol>
+  </div>
+</section>
+
+<!-- 05 · Counter -->
+<div class="tag" id="o5"><span>05</span>Counter<p>RTM's layout with a large step number under the heading that turns like a dial, one notch per step, in time with the line.</p></div>
+<section class="ps ps--5">
+  <div class="wrap ps__grid">
+    <div class="ps__head">
+      <p class="label"><span class="rule"></span>How it works</p>
+      <h2 class="h2">From the first call, it's handled.</h2>
+      <div class="dial" aria-hidden="true">
+        <div class="dial__win"><ol class="dial__list" data-dial><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li></ol></div>
+        <span class="dial__of">/ 05</span>
+      </div>
+    </div>
+    <ol class="vsteps" data-steps data-dial-steps></ol>
+  </div>
+</section>
+
+<script src="steps.js" defer></script>
+</body>
+</html>
