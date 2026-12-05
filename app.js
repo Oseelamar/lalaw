@@ -99,12 +99,14 @@
 
   // Cases: notched photo cards in a swipe row; the arrows move one card at a time
   const track = d.querySelector('[data-track]');
+  if (track) {
   const move = dir => {
     const w = track.querySelector('.card').getBoundingClientRect().width + 16;
     track.scrollBy({ left: dir * w, behavior: 'smooth' });
   };
   d.querySelector('[data-cprev]').addEventListener('click', () => move(-1));
   d.querySelector('[data-cnext]').addEventListener('click', () => move(1));
+  }
 
   // How it works (RTM): one line joins the markers and fills as you scroll; a marker lights when the line reaches it
   const vsteps = [...d.querySelectorAll('[data-vsteps] .vs')];
@@ -125,6 +127,7 @@
   // Reviews: a deck of cards. All stack motion runs on the Web Animations API (not CSS transitions),
   // so it plays the same in Safari and Chrome, after a drag as well as after an arrow press.
   const deck = d.querySelector('[data-deck]');
+  if (deck) {
   let order = [...deck.children], topI = 0, busy = false;
   const n3 = d.querySelector('[data-n3]');
   const T = c => getComputedStyle(c).transform;
@@ -194,9 +197,11 @@
     c.animate([{ transform: from }, { transform: T(c) }], { duration: 420, easing: EASE });
   };
   deck.addEventListener('pointerup', endDrag); deck.addEventListener('pointercancel', endDrag);
+  }
 
   // FAQ: one open at a time, the answer slides
   const acc = d.querySelector('[data-acc]');
+  if (acc) {
   const ease = 'cubic-bezier(.22,.8,.2,1)';
   const setOpen = (item, open) => {
     const a = item.querySelector('.acc__a');
@@ -213,4 +218,5 @@
       setOpen(item, open);
     });
   });
+  }
 })();
