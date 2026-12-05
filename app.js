@@ -93,9 +93,39 @@
     const open = nav.classList.toggle('is-open');
     burger.setAttribute('aria-expanded', open);
   });
-  d.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false');
+  // Mobile menu groups: one open at a time
+  const mdds = [...d.querySelectorAll('[data-mdd]')];
+  mdds.forEach(m => m.querySelector('.mdd__btn').addEventListener('click', () => {
+    const o = !m.classList.contains('is-open');
+    mdds.forEach(x => { x.classList.toggle('is-open', x === m && o); x.querySelector('.mdd__btn').setAttribute('aria-expanded', x === m && o); });
   }));
+  burger.addEventListener('click', () => d.documentElement.classList.toggle('menu-open', nav.classList.contains('is-open')));
+  d.querySelectorAll('.mnav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); d.documentElement.classList.remove('menu-open');
+  }));
+
+  // Nav dropdowns: open on hover (CSS) or click/keyboard; Esc or a click outside closes
+  const dds = [...d.querySelectorAll('[data-dd]')];
+  const shut = except => dds.forEach(dd => { if (dd !== except) { dd.classList.remove('is-open'); dd.querySelector('.dd__btn').setAttribute('aria-expanded', 'false'); } });
+  dds.forEach(dd => {
+    const b = dd.querySelector('.dd__btn');
+    b.addEventListener('click', e => { e.stopPropagation(); const o = dd.classList.toggle('is-open'); b.setAttribute('aria-expanded', o); shut(dd); });
+    dd.addEventListener('mouseleave', () => { dd.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); });
+  });
+  d.addEventListener('click', e => { if (!e.target.closest('[data-dd]')) shut(); });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') { const o = dds.find(x => x.classList.contains('is-open')); shut(); if (o) o.querySelector('.dd__btn').focus(); } });
+
+  // EN / ES: the knob slides to ES, then the Spanish site opens
+  d.querySelectorAll('.lang').forEach(l => {
+    const en = l.querySelector('[lang=en]'), es = l.querySelector('[data-es]');
+    en.addEventListener('click', e => e.preventDefault());
+    es.addEventListener('click', e => {
+      e.preventDefault(); l.classList.add('is-es'); en.classList.remove('is-on'); es.classList.add('is-on');
+      setTimeout(() => { location.href = es.href; }, 420);
+    });
+    // coming back from the Spanish site: the switch sits on EN again
+    addEventListener('pageshow', () => { l.classList.remove('is-es'); es.classList.remove('is-on'); en.classList.add('is-on'); });
+  });
 
   // Cases: notched photo cards in a swipe row; the arrows move one card at a time
   const track = d.querySelector('[data-track]');
