@@ -151,13 +151,14 @@
 .fbar__track i{display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;font-style:normal;overflow:hidden;white-space:nowrap}
 .fbar__track span{font:700 11px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase}
 .fbar__track b{font:400 30px/1 var(--display);letter-spacing:-.01em}
-.fbar__you{background:var(--navy);color:#fff;width:70%}
+.fbar{--you:70%}
+.fbar__you{background:var(--navy);color:#fff;width:var(--you)}
 .fbar__you span{color:rgba(255,255,255,.62)}
 .fbar__share{flex:1;color:var(--navy);background:repeating-linear-gradient(-45deg,rgba(201,160,48,.32) 0 2px,transparent 2px 9px)}
 .fbar__share span{color:var(--ink-2)}
 .js .fbar__you{width:100%;transition:width 1.4s cubic-bezier(.65,0,.25,1) .5s}
 .js .fbar__share>*{opacity:0;transition:opacity .6s 1.6s}
-.js .fbar.is-in .fbar__you{width:70%}
+.js .fbar.is-in .fbar__you{width:var(--you)}
 .js .fbar.is-in .fbar__share>*{opacity:1}
 
 /* Time limit */
@@ -310,3 +311,43 @@
 .js .tiles[data-stagger]>li b,.js .tiles[data-stagger]>li::before{opacity:0;transition:opacity .8s var(--ease),color .4s;transition-delay:calc(var(--n,0)*.08s),0s}
 .js .tiles[data-stagger].is-in>li{color:var(--navy)}
 .js .tiles[data-stagger].is-in>li b,.js .tiles[data-stagger].is-in>li::before{opacity:1}
+
+/* ---------- Shared by the motorcycle, pedestrian and truck pages ---------- */
+.phero__more{margin-top:16px;max-width:560px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.68)}
+.phero__more a{color:#fff;border-bottom:1px solid var(--gold);transition:border-color .3s}
+.phero__more a:hover{border-color:#fff}
+.phero__label{color:var(--gold)!important}
+.bring__grid--2{grid-template-columns:repeat(2,1fr)}
+.bring__grid--2 .bcard{min-height:0}
+.bring__grid--2 .bcard h3{margin-top:36px}
+.gp a,.vs p a{color:var(--navy);border-bottom:1px solid var(--gold-600);transition:border-color .3s}
+.gp a:hover,.vs p a:hover{border-color:var(--navy)}
+.gs>.chips{margin:20px 0 0}
+.gs>.ticks{max-width:none;margin-top:8px}
+.gs>.gsub+.chips{margin-top:0}
+.limit+.gsub{margin-top:40px}
+/* odd counts close the frame instead of leaving an empty grey cell */
+.tiles--2>li:last-child:nth-child(odd){grid-column:span 2}
+.tiles--3>li:last-child:nth-child(3n+1){grid-column:span 3}
+.tiles--3>li:last-child:nth-child(3n+2){grid-column:span 2}
+.tiles__k{display:block;font:700 12px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--gold-600)}
+/* six tabs: three across, two rows */
+.tabs--6 .tabs__row{grid-template-columns:repeat(3,1fr)}
+.tabs--6 .tabs__row button:nth-child(4){border-left:0}
+.tabs--6 .tabs__row button:nth-child(n+4){border-top:1px solid var(--line)}
+@media (max-width:1000px){
+  .bring__grid--2{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .tiles--3>li:last-child:nth-child(3n+1),.tiles--3>li:last-child:nth-child(3n+2){grid-column:auto}
+  .tiles--3>li:last-child:nth-child(odd){grid-column:span 2}
+  .tabs--6 .tabs__row{grid-template-columns:1fr 1fr}
+  .tabs--6 .tabs__row button:nth-child(4){border-left:1px solid var(--line)}
+  .tabs--6 .tabs__row button:nth-child(5){border-left:0}
+  .tabs--6 .tabs__row button:nth-child(n+3){border-top:1px solid var(--line)}
+}
+.gs>.gp+.tiles,.gs>.gp+.rows,.gs>.gp+.chips{margin-top:24px}
+/* cards with uneven copy: headings line up under the icon instead of dropping to the bottom */
+.bring__grid--top .bcard{min-height:0}
+.bring__grid--top .bcard__ico{margin-bottom:0}
+.bring__grid--top .bcard h3{margin-top:36px}

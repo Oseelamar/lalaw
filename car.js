@@ -92,12 +92,13 @@
     const run = () => {
       fb.classList.add('is-in');
       if (flat) return;
-      num.textContent = '$100,000';
+      const to = +num.dataset.fnum, from = +(num.dataset.from || 100000);
+      num.textContent = '$' + from.toLocaleString('en-US');
       setTimeout(() => {
         const t0 = performance.now(), dur = 1400;
         const step = now => {
           const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-          num.textContent = '$' + Math.round(100000 - 30000 * e).toLocaleString('en-US');
+          num.textContent = '$' + Math.round(from - (from - to) * e).toLocaleString('en-US');
           if (t < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
