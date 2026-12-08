@@ -250,3 +250,33 @@
   });
   }
 })();
+
+/* Free case review form -> Web3Forms (emails the firm) */
+document.querySelectorAll('form[data-w3f]').forEach(f => {
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (f.classList.contains('is-sending')) return;
+    const btn = f.querySelector('button[type=submit]'), label = btn.innerHTML;
+    const data = Object.fromEntries(new FormData(f));
+    data.page = document.title + ' (' + location.href.split('?')[0] + ')';
+    if (!data.text_consent) data.text_consent = 'No';
+    f.classList.remove('is-err'); f.classList.add('is-sending');
+    btn.innerHTML = 'Sending…';
+    try {
+      const r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      f.style.minHeight = f.offsetHeight + 'px';   // keep the frame the same size
+      f.classList.add('is-sent'); f.reset();
+      f.querySelector('.form__done').focus({ preventScroll: true });
+    } catch (err) {
+      f.classList.add('is-err');
+    } finally {
+      f.classList.remove('is-sending'); btn.innerHTML = label;
+    }
+  });
+  f.querySelector('.form__again').addEventListener('click', () => {
+    f.classList.remove('is-sent', 'is-err'); f.style.minHeight = '';
+    f.querySelector('input[name=name]').focus();
+  });
+});

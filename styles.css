@@ -243,8 +243,6 @@ ol,ul{list-style:none}
 .form .form__check input{appearance:none;flex:none;width:18px;height:18px;border:1px solid rgba(255,255,255,.4);padding:0;margin-top:2px;cursor:pointer}
 .form .form__check input:checked{background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23141D59' stroke-width='1.6'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--gold)}
 .form .form__check span{font:400 13px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.55)}
-.form__ok{display:none;color:var(--gold)}
-.form.is-sent .form__ok{display:block}
 .form__fine{font-size:13px;color:rgba(255,255,255,.45)}
 
 .foot{border-top:1px solid var(--line-w);padding-top:28px}
@@ -765,3 +763,24 @@ img.who__av{width:44px;height:44px;object-fit:cover;background:var(--sky,#DDE3EF
 html.menu-open{overflow:hidden}
 html.menu-open .dock{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
 @media (min-width:721px){.mnav__foot,.mnav .mnav__cta{display:none}}
+/* Web3Forms */
+.form__hp{display:none!important}
+.form__err{display:none;color:#ffb4a8}
+.form__err a{color:inherit;text-decoration:underline}
+.form.is-err .form__err{display:block}
+.form.is-sending button[type=submit]{opacity:.6;pointer-events:none}
+.form__done{display:none}
+.form.is-sent{justify-content:center;align-items:center;text-align:center}
+.form.is-sent>*:not(.form__done){display:none}
+.form.is-sent .form__done{display:flex;flex-direction:column;align-items:center;gap:28px;outline:0;animation:doneIn .5s cubic-bezier(.2,.7,.2,1) both}
+.form__tick{width:88px;height:88px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:square}
+.form__tick circle{stroke-dasharray:189;stroke-dashoffset:189;transform:rotate(-90deg);transform-origin:center}
+.form__tick path{stroke-width:3;stroke-dasharray:40;stroke-dashoffset:40}
+.form.is-sent .form__tick circle{animation:tickDraw .7s .1s cubic-bezier(.65,0,.35,1) forwards}
+.form.is-sent .form__tick path{animation:tickDraw .45s .7s cubic-bezier(.65,0,.35,1) forwards}
+.form__thanks{font:400 clamp(26px,2.6vw,34px)/1.15 var(--display);text-transform:uppercase;color:#fff;max-width:14em}
+.form__again{font:700 12px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);background:none;border:0;padding:6px 0;cursor:pointer;border-bottom:1px solid currentColor;transition:color .25s}
+.form__again:hover{color:#fff}
+@keyframes tickDraw{to{stroke-dashoffset:0}}
+@keyframes doneIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.form.is-sent .form__done{animation:none}.form__tick circle,.form__tick path{stroke-dashoffset:0!important;animation:none!important}}

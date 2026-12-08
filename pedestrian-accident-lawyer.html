@@ -356,16 +356,20 @@
           <li><b>San Diego</b>110 W A St</li>
         </ul>
       </div>
-      <form class="form" onsubmit="event.preventDefault();this.classList.add('is-sent')">
+      <form class="form" action="https://api.web3forms.com/submit" method="POST" data-w3f>
+        <input type="hidden" name="access_key" value="439f52ed-3fdf-4d90-9b59-a6e9ca1bbcb1">
+        <input type="hidden" name="subject" value="New free case review request">
+        <input type="hidden" name="from_name" value="The L.A. Law Firm website">
+        <input type="checkbox" name="botcheck" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form__row">
-          <label><span>Name</span><input required autocomplete="name"></label>
-          <label><span>Phone</span><input type="tel" required autocomplete="tel"></label>
+          <label><span>Name</span><input name="name" required autocomplete="name"></label>
+          <label><span>Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
         </div>
-        <label><span>Email <em>(optional)</em></span><input type="email" autocomplete="email"></label>
-        <label><span>What happened?</span><textarea rows="4" placeholder="Where and when the crash happened, and how you're doing."></textarea></label>
-        <label class="form__check"><input type="checkbox"><span>Text me about my enquiry. Message and data rates may apply; reply STOP to opt out. Consent isn't a condition of hiring the firm.</span></label>
+        <label><span>Email <em>(optional)</em></span><input name="email" type="email" autocomplete="email"></label>
+        <label><span>What happened?</span><textarea name="message" rows="4" placeholder="Where and when the crash happened, and how you're doing."></textarea></label>
+        <label class="form__check"><input type="checkbox" name="text_consent" value="Yes"><span>Text me about my enquiry. Message and data rates may apply; reply STOP to opt out. Consent isn't a condition of hiring the firm.</span></label>
         <button class="btn btn--gold btn--wide" type="submit">Send for a free review <span class="arr">→</span></button>
-        <p class="form__ok">Thank you. We'll call you shortly.</p>
+        <div class="form__done" role="status" aria-live="polite" tabindex="-1"><svg class="form__tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 33.5l9 9 17-19"/></svg><p class="form__thanks">Thank you. We'll call you shortly.</p><button class="form__again" type="button">Send another one</button></div><p class="form__err" role="alert">Something went wrong. Please call us on <a href="tel:+18663831462">(866) 383-1462</a>.</p>
         <p class="form__fine">It costs nothing to ask. Sending this form doesn't create an attorney–client relationship.</p>
       </form>
     </div>
